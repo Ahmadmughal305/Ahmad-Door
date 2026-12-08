@@ -72,7 +72,7 @@
    images.push(client.storage.from("product-images").getPublicUrl(path).data.publicUrl);
   }
   const image_url=images.length?JSON.stringify(images):null;
-  const result=oldId?await client.from("products").update(payload).eq("id",oldId):await client.from("products").insert(payload);
+const payload={name:$("name").value.trim(),category:$("category").value,price:$("price").value.trim(),description:$("description").value.trim(),...(image_url?{image_url}:{})};  const result=oldId?await client.from("products").update(payload).eq("id",oldId):await client.from("products").insert(payload);
   if(result.error){say("form-message","Save failed: "+result.error.message);return;}
   say("form-message","Product saved successfully.");clearForm();loadProducts();
  });
