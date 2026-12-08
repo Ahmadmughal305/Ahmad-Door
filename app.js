@@ -25,7 +25,14 @@
       return;
     }
 
-    grid.innerHTML = shown.map(p => {
+    const cards = shown.flatMap(p => {
+  if (!p.image_url) return [p];
+  let imgs;
+  try { imgs = JSON.parse(p.image_url); }
+  catch { imgs = [p.image_url]; }
+  if (!Array.isArray(imgs)) imgs = [p.image_url];
+  return imgs.filter(Boolean).map(url => ({...p, image_url:url}));
+});grid.innerHTML = cards.map(p => {
       const msg = encodeURIComponent(
         "Assalam-o-Alaikum, mujhe " + p.name + " ke bare mein maloomat chahiye."
       );
