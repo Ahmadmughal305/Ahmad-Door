@@ -51,18 +51,27 @@
   e.preventDefault();say("form-message","Saving product…");
   const {data:{user}}=await client.auth.getUser();
   if(!user||user.email.toLowerCase()!==owner){say("form-message","Owner login required.");return;}
-  let image_url=null;const oldId=$("product-id").value;
-  if(oldId){const {data:old}=await client.from("products").select("image_url").eq("id",oldId).single();image_url=old?.image_url||null;}
-  const file=$("photo").files[0];
-  if(file){
-   if(!file.type.startsWith("image/")){say("form-message","Please select an image.");return;}
+    let images=[];
+  const oldId=$("product-id").value;
+  if(oldId){
+   const {data:old}=await client.from("products").select("image_url").eq("id",oldId).single();
+   if(old?.image_url){
+    try{
+     const parsed=JSON.parse(old.image_url);
+     images=Array.isArray(parsed)?parsed:[old.image_url];
+    }catch{images=[old.image_url];}
+   }
+  }
+  const files=Array.from($("photo").files);
+  for(const file of files){
+   if(!file.type.startsWith("image/")){say("form-message","Please select images only.");return;}
    const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"");
-   const path=user.id+"/"+Date.now()+"."+ext;
+   const path=user.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
    const {error:upErr}=await client.storage.from("product-images").upload(path,file,{upsert:true,contentType:file.type});
    if(upErr){say("form-message","Photo upload failed: "+upErr.message);return;}
-   image_url=client.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+   images.push(client.storage.from("product-images").getPublicUrl(path).data.publicUrl);
   }
-  const payload={name:$("name").value.trim(),category:$("category").value,price:$("price").value.trim(),description:$("description").value.trim(),...(image_url?{image_url}:{})};
+  const image_url=images.length?JSON.stringify(images):null;
   const result=oldId?await client.from("products").update(payload).eq("id",oldId):await client.from("products").insert(payload);
   if(result.error){say("form-message","Save failed: "+result.error.message);return;}
   say("form-message","Product saved successfully.");clearForm();loadProducts();
