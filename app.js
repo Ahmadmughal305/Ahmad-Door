@@ -39,17 +39,9 @@
 
       return '<article class="product-card">' +
         '<div class="product-image">' +
-                (p.image_url
-          ? (() => {
-              let imgs;
-              try { imgs = JSON.parse(p.image_url); }
-              catch { imgs = [p.image_url]; }
-              if (!Array.isArray(imgs)) imgs = [p.image_url];
-              return imgs.filter(Boolean).map(url =>
-                '<img src="' + esc(url) + '" alt="' + esc(p.name) + '" loading="lazy">'
-              ).join("");
-            })()
-          : '<div class="image-placeholder">🚪 AHMAD DOORS</div>') +
+                     (p.image_url
+          ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy">'
+          : '<div class="image-placeholder">🚪 AHMAD DOORS</div>') + 
         '</div><div class="product-info">' +
         '<span class="product-category">' + esc(p.category) + '</span>' +
         '<h3>' + esc(p.name) + '</h3>' +
