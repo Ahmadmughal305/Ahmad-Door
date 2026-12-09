@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="AHMAD DOORS mobile app">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>AHMAD DOORS App</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090909;color:#fff;font-family:Arial,sans-serif}
+    main{min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center}
+    .brand{font-size:30px;font-weight:800;letter-spacing:1px}.brand span{color:#c49a42}
+    p{color:#cfcfcf;line-height:1.6;max-width:340px}
+    a{display:inline-block;background:#c49a42;color:#090909;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:10px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <div class="brand">🚪 AHMAD <span>DOORS</span></div>
+      <p>Opening your Ahmad Doors app…</p>
+      <a href="./index.html">Open Ahmad Doors</a>
+    </div>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+    }
+    window.setTimeout(() => { window.location.replace("./index.html"); }, 700);
+  </script>
+</body>
+</html>
