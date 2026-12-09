@@ -1,0 +1,17 @@
+AHMAD DOORS mobile app (PWA) install karne ka tareeqa
+
+1. ZIP extract karein.
+2. GitHub par Ahmad-Door repository kholein.
+3. Add file > Upload files par jayein.
+4. app.html, manifest.webmanifest, icon.svg aur sw.js ko repository ke main/root folder mein upload karein.
+5. Commit changes karein.
+6. 2-5 minutes baad Chrome mein ye link kholein:
+   https://ahmadmughal305.github.io/Ahmad-Door/app.html
+7. Chrome ke 3 dots menu se "Install app" ya "Add to Home screen" select karein.
+
+Ye installable web app hai (PWA), Play Store wali native APK nahi.
+Ye tumhari existing website ko hi app ke andar kholta hai, is liye products aur prices wahi Supabase backend se load honge.
+Website ka existing Admin Dashboard wahi rahega: /admin.html
+
+IMPORTANT:
+Current website ka order form WhatsApp par order bhejta hai. Orders ko Admin Dashboard mein save/list karne ke liye separate database order-table setup aur code change chahiye.
