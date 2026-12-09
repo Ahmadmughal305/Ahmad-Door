@@ -132,11 +132,6 @@ style="display:block;background:#c49a42;color:black;padding:14px;text-align:cent
 </div>
   
 <footer><a class="brand footer-brand" href="#">🚪 AHMAD <b>DOORS</b></a><span>© <span id="year"></span> AHMAD DOORS. All rights reserved.</span><a id="app-admin-link" href="admin.html" style="display:none">Admin Dashboard</a></footer>
-  <script>
-if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-  document.getElementById('app-admin-link').style.display = 'inline';
-}
-  </script>
 
 <script>
 document.getElementById("customer-order-form").addEventListener("submit",function(e){
@@ -147,6 +142,24 @@ window.location.href="https://wa.me/923234842963?text="+encodeURIComponent(messa
 });
 </script>
 <script src="config.js"></script>
+  <script>
+(async function(){
+  const link = document.getElementById('app-admin-link');
+  const isApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (!link || !isApp) return;
+
+  const client = window.supabase.createClient(
+    window.SUPABASE_URL,
+    window.SUPABASE_ANON_KEY
+  );
+
+  const {data:{session}} = await client.auth.getSession();
+
+  if (session?.user?.email?.toLowerCase() === window.ADMIN_EMAIL.toLowerCase()) {
+    link.style.display = 'inline';
+  }
+})();
+  </script>
 <script src="app.js?v=3"></script>
 <style>#ahmad-ai-btn{position:fixed;bottom:20px;right:20px;background:#c49a42;color:#000;border:0;border-radius:50px;padding:15px 22px;font-weight:bold;z-index:9999}
 #ahmad-ai-box{display:none;position:fixed;bottom:85px;right:15px;width:300px;background:#111;color:white;border:1px solid #c49a42;border-radius:14px;padding:15px;z-index:9999}
